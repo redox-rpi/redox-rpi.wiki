@@ -13,6 +13,7 @@
 - [Pi 400](Pi-400)
 - [Pi 5 and CM5](Pi-5)
 - [VideoCore IV](VideoCore-IV)
+- [VideoCore IV display](VideoCore-IV-display)
 
 **Repositories**
 - [redox-rpi](https://github.com/redox-rpi/redox-rpi): build, patches, releases

@@ -10,7 +10,9 @@ The Raspberry Pi firmware for it is closed. We work on it from both sides:
 
 - **ARM side, the display:** [vc4d](https://github.com/redox-rpi/vc4d) is a
   Redox driver that drives the HVS and later 3D directly, instead of the
-  firmware's simple framebuffer. It is ported from Linux vc4.
+  firmware's simple framebuffer. It is ported from Linux vc4. The display
+  hardware itself (HVS, pixel valves, HDMI, EDID) is described on
+  [VideoCore IV display](VideoCore-IV-display).
 - **VPU side, the firmware:**
   [rpi-open-firmware](https://github.com/redox-rpi/rpi-open-firmware) is an
   open-source `bootcode.bin` that brings up the RAM and loads the next stage.

@@ -39,6 +39,7 @@ The Zero 2 W has the same parts except Ethernet, the USB hub and the headphone j
 ## Inside the chip
 
 - [VideoCore IV](VideoCore-IV): the VPU that boots the Pi and the GPU with the display, and our projects for both
+- [VideoCore IV display](VideoCore-IV-display): HVS, pixel valves, HDMI and EDID, what the firmware sets up and what vc4d takes over
 
 ## Firmware
 
