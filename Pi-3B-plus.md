@@ -3,8 +3,8 @@
 What we know about the 3B+'s hardware: from Broadcom's and Raspberry Pi's
 public documents, the Linux devicetree, and our own measurements on the
 test Pi (pi-tests rows, the open firmware's monitor). Overview of all
-models: [models](https://github.com/redox-rpi/rpi-open-firmware/blob/redox-rpi/docs/models.md). The closed files it boots with:
-[broadcom/](https://github.com/redox-rpi/rpi-open-firmware/blob/redox-rpi/docs/broadcom/README.md).
+models: [models](https://github.com/redox-rpi/rpi-open-firmware/wiki/Models). The closed files it boots with:
+[broadcom/](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom).
 
 ![BCM2837B0 block diagram: ARM subsystem, VideoCore IV, buses, peripherals, display ports and the chips on the board](images/bcm2837b0.svg)
 
@@ -49,8 +49,8 @@ registers at `0x7E00B000`).
 2. It loads `bootcode.bin` (up to 128 KiB) from the SD card's first FAT
    partition into the L2 cache at `0x80000000` and jumps to `0x80000200`.
    No card: USB, then network boot through the LAN7515.
-3. From there on the firmware: [broadcom/](https://github.com/redox-rpi/rpi-open-firmware/blob/redox-rpi/docs/broadcom/README.md) for
-   Broadcom's, [own-firmware.md](https://github.com/redox-rpi/rpi-open-firmware/blob/redox-rpi/docs/own-firmware.md) for ours.
+3. From there on the firmware: [broadcom/](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom) for
+   Broadcom's, [own-firmware.md](https://github.com/redox-rpi/rpi-open-firmware/wiki/Own-firmware) for ours.
 4. The ARM cores start in EL3 at address 0 (`armstub8`). Cores 1–3 wait on
    the spin table at `0xE0`, `0xE8`, `0xF0`.
 
@@ -187,7 +187,7 @@ DWC2 root port (SoC)
 
 - Two controllers can drive it: SDHOST (Broadcom's own, used by the
   firmware) and the Arasan SDHCI (standard SDHCI 3.0). See
-  [broadcom/mmc.dtbo.md](https://github.com/redox-rpi/rpi-open-firmware/blob/redox-rpi/docs/broadcom/mmc.dtbo.md).
+  [broadcom/mmc.dtbo.md](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom-overlay-mmc).
 - The 3B+ gives the card 3.3 V only (no 1.8 V switching, so no UHS-I
   modes).
 
@@ -195,7 +195,7 @@ DWC2 root port (SoC)
 
 - PL011 on GPIO 14 (pin 8, TXD) and 15 (pin 10, RXD), ground on pin 6,
   3.3 V levels, 115200 8N1. Needs `dtoverlay=disable-bt`; see
-  [broadcom/disable-bt.dtbo.md](https://github.com/redox-rpi/rpi-open-firmware/blob/redox-rpi/docs/broadcom/disable-bt.dtbo.md).
+  [broadcom/disable-bt.dtbo.md](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom-overlay-disable-bt).
 - `uart_2ndstage=1` makes `bootcode.bin` and `start.elf` log there too.
 
 ## OTP

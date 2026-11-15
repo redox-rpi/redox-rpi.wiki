@@ -12,5 +12,5 @@
 
 **Elsewhere**
 - [redox-rpi](https://github.com/redox-rpi/redox-rpi)
-- [Open firmware docs](https://github.com/redox-rpi/rpi-open-firmware/blob/redox-rpi/docs/README.md)
+- [Open firmware wiki](https://github.com/redox-rpi/rpi-open-firmware/wiki)
 - [Pi tests](https://github.com/redox-rpi/pi-tests)

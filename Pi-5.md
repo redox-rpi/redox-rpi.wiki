@@ -6,7 +6,7 @@ Pi's public documents (the Pi 5 product brief, the
 [RP1 peripherals](https://datasheets.raspberrypi.com/rp1/rp1-peripherals.pdf)
 document, the CM5 datasheet) and the Linux devicetree; nothing here is
 measured. The maintainer has a CM5 on the CM5 IO board. Overview of all
-models: [models](https://github.com/redox-rpi/rpi-open-firmware/blob/redox-rpi/docs/models.md).
+models: [models](https://github.com/redox-rpi/rpi-open-firmware/wiki/Models).
 
 ## Board
 

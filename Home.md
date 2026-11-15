@@ -14,6 +14,6 @@ The facts come from public documents, the Linux devicetree and our own measureme
 
 ## Elsewhere
 
-- Broadcom's closed firmware files, one page each: [rpi-open-firmware docs/broadcom](https://github.com/redox-rpi/rpi-open-firmware/blob/redox-rpi/docs/broadcom/README.md)
-- Our own open firmware: [rpi-open-firmware docs](https://github.com/redox-rpi/rpi-open-firmware/blob/redox-rpi/docs/README.md)
-- Which models we support and how far each one gets: [models](https://github.com/redox-rpi/rpi-open-firmware/blob/redox-rpi/docs/models.md)
+- Broadcom's closed firmware files, one page each: [Broadcom (rpi-open-firmware wiki)](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom)
+- Our own open firmware: [rpi-open-firmware wiki](https://github.com/redox-rpi/rpi-open-firmware/wiki)
+- Which models we support and how far each one gets: [models](https://github.com/redox-rpi/rpi-open-firmware/wiki/Models)
