@@ -71,7 +71,7 @@ text{fill:#E8E6DF}.s{fill:#B4B2A9}
 <text x="460" y="330" text-anchor="middle" dominant-baseline="central">LAN7515</text>
 <text x="460" y="344" text-anchor="middle" dominant-baseline="central">USB hub ✓</text>
 </g>
-<g class="no"><rect x="453" y="106" width="49" height="35" rx="4"/>
+<g class="ok"><rect x="453" y="106" width="49" height="35" rx="4"/>
 <text x="478" y="124" text-anchor="middle" dominant-baseline="central">PoE</text>
 </g>
 <g class="ok"><rect x="523" y="64" width="126" height="105" rx="4"/>

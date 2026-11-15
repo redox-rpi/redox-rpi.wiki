@@ -1,10 +1,13 @@
 **[Redox on Raspberry Pi](Home)**
-- [Scope](Home#scope)
-- [What works on the Pi 3B+](Home#what-works-on-the-pi-3b)
+- [The software on the Pi](Home#scope-the-software-on-the-pi)
+- [Drivers we wrote](Home#drivers-we-wrote)
+- [The firmware story](Home#the-firmware-story)
 - [How the project is built up](Home#how-the-project-is-built-up)
 - [Where we need help](Home#where-we-need-help)
 
 **[Hardware](Hardware)**
+- [Boards](Hardware#boards)
+- [What works on the Pi 3B+](Hardware#what-works-on-the-pi-3b)
 - [Pi 3B+ and Zero 2 W](Pi-3B-plus)
 - [Pi 400](Pi-400)
 - [Pi 5 and CM5](Pi-5)
