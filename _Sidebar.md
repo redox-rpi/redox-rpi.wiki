@@ -1,16 +1,21 @@
-**[Home](Home)**
+**[Redox on Raspberry Pi](Home)**
+- [Scope](Home#scope)
+- [What works on the Pi 3B+](Home#what-works-on-the-pi-3b)
+- [How the project is built up](Home#how-the-project-is-built-up)
+- [Where we need help](Home#where-we-need-help)
 
-**Pi 3 family (BCM2837)**
-- [Pi 3B+](Pi-3B-plus)
-- [VideoCore IV (VPU and GPU)](VideoCore-IV)
-
-**Pi 4 family (BCM2711)**
+**[Hardware](Hardware)**
+- [Pi 3B+ and Zero 2 W](Pi-3B-plus)
 - [Pi 400](Pi-400)
-
-**Pi 5 family (BCM2712)**
 - [Pi 5 and CM5](Pi-5)
+- [VideoCore IV](VideoCore-IV)
 
-**Elsewhere**
-- [redox-rpi](https://github.com/redox-rpi/redox-rpi)
-- [Open firmware wiki](https://github.com/redox-rpi/rpi-open-firmware/wiki)
-- [Pi tests](https://github.com/redox-rpi/pi-tests)
+**Repositories**
+- [redox-rpi](https://github.com/redox-rpi/redox-rpi): build, patches, releases
+- [rpi-open-firmware](https://github.com/redox-rpi/rpi-open-firmware) ([wiki](https://github.com/redox-rpi/rpi-open-firmware/wiki))
+- [vc4d](https://github.com/redox-rpi/vc4d) · [relibc](https://github.com/redox-rpi/relibc) · [tinycc](https://github.com/redox-rpi/tinycc)
+- [pi-tests](https://github.com/redox-rpi/pi-tests): test results
+
+**Get involved**
+- [Issues](https://github.com/redox-rpi/redox-rpi/issues) · [Releases](https://github.com/redox-rpi/redox-rpi/releases)
+- [Join the project](https://github.com/redox-rpi/redox-rpi/blob/main/docs/join.md)

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="669" height="569" viewBox="0 0 669 569" role="img"><title>Raspberry Pi 3B+: what Redox supports</title><desc>Top view of the Pi 3B+ board. Green parts work in Redox, amber parts are in progress, gray parts are not supported yet.</desc>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;fill:#2C2C2A}
+.t{font-size:15px;font-weight:600}.s{font-size:11px;fill:#5F5E5A}
+.board{fill:#E3EFE3;stroke:#3B6D11;stroke-width:1.5}
+.ok rect{fill:#C0DD97;stroke:#3B6D11}.ok text{fill:#173404}
+.amber rect{fill:#FAC775;stroke:#854F0B}.amber text{fill:#412402}
+.ok-amber rect{fill:#E3E9B0;stroke:#5E6B0F}.ok-amber text{fill:#2C3204}
+.no rect{fill:#D3D1C7;stroke:#5F5E5A}.no text{fill:#2C2C2A}
+.plain rect{fill:#FFFFFF;stroke:#5F5E5A}.plain text{fill:#2C2C2A}
+.hole{fill:#FFFFFF;stroke:#3B6D11}
+@media (prefers-color-scheme:dark){
+text{fill:#E8E6DF}.s{fill:#B4B2A9}
+.board{fill:#1E2B1A;stroke:#97C459}
+.ok rect{fill:#3B6D11;stroke:#C0DD97}.ok text{fill:#EAF3DE}
+.amber rect{fill:#854F0B;stroke:#FAC775}.amber text{fill:#FAEEDA}
+.ok-amber rect{fill:#5E6B0F;stroke:#E3E9B0}.ok-amber text{fill:#F4F6DE}
+.no rect{fill:#444441;stroke:#B4B2A9}.no text{fill:#F1EFE8}
+.plain rect{fill:#2C2C2A;stroke:#B4B2A9}.plain text{fill:#F1EFE8}
+.hole{fill:#1E2B1A;stroke:#97C459}}
+</style>
+<text class="t" x="40" y="28">Raspberry Pi 3B+: what Redox supports today</text>
+<rect class="board" x="40" y="50" width="595" height="392" rx="21"/>
+<circle class="hole" cx="64.5" cy="74.5" r="10"/>
+<circle class="hole" cx="470.5" cy="74.5" r="10"/>
+<circle class="hole" cx="64.5" cy="417.5" r="10"/>
+<circle class="hole" cx="470.5" cy="417.5" r="10"/>
+<g class="ok-amber"><rect x="89" y="57" width="357" height="35" rx="4"/>
+<text x="268" y="74" text-anchor="middle" dominant-baseline="central">GPIO header: GPIO, I2C, SPI ✓ (first versions) · UART console ✓</text>
+</g>
+<g class="no"><rect x="54" y="120" width="24" height="154" rx="4"/>
+<text x="66" y="197" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 66 197)">DSI</text>
+</g>
+<g class="no"><rect x="89" y="120" width="98" height="77" rx="4"/>
+<text x="138" y="146" text-anchor="middle" dominant-baseline="central">Wi-Fi + Bluetooth</text>
+<text x="138" y="158" text-anchor="middle" dominant-baseline="central">CYW43455</text>
+<text x="138" y="172" text-anchor="middle" dominant-baseline="central">not yet</text>
+</g>
+<g class="ok"><rect x="201" y="183" width="133" height="119" rx="4"/>
+<text x="268" y="216" text-anchor="middle" dominant-baseline="central">BCM2837B0</text>
+<text x="268" y="230" text-anchor="middle" dominant-baseline="central">4× Cortex-A53 ✓</text>
+<text x="268" y="242" text-anchor="middle" dominant-baseline="central">clock scaling ✓</text>
+<text x="268" y="256" text-anchor="middle" dominant-baseline="central">VideoCore IV GPU:</text>
+<text x="268" y="268" text-anchor="middle" dominant-baseline="central">3D not yet</text>
+</g>
+<g class="amber"><rect x="103" y="225" width="70" height="49" rx="4"/>
+<text x="138" y="243" text-anchor="middle" dominant-baseline="central">Power chip</text>
+<text x="138" y="256" text-anchor="middle" dominant-baseline="central">off: not yet</text>
+</g>
+<g class="ok"><rect x="19" y="302" width="84" height="77" rx="4" stroke-dasharray="5 3"/>
+<text x="61" y="334" text-anchor="middle" dominant-baseline="central">microSD ✓</text>
+<text x="61" y="347" text-anchor="middle" dominant-baseline="central">(underside)</text>
+</g>
+<g class="amber"><rect x="194" y="344" width="140" height="35" rx="4"/>
+<text x="264" y="362" text-anchor="middle" dominant-baseline="central">HDMI sound: in progress</text>
+</g>
+<g class="ok"><rect x="208" y="386" width="112" height="63" rx="4"/>
+<text x="264" y="418" text-anchor="middle" dominant-baseline="central">HDMI picture ✓</text>
+</g>
+<g class="plain"><rect x="82" y="400" width="63" height="49" rx="4"/>
+<text x="114" y="424" text-anchor="middle" dominant-baseline="central">Power in</text>
+</g>
+<g class="no"><rect x="341" y="351" width="24" height="84" rx="4"/>
+<text x="353" y="393" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 353 393)">CSI</text>
+</g>
+<g class="ok"><rect x="383" y="386" width="63" height="63" rx="4"/>
+<text x="414" y="411" text-anchor="middle" dominant-baseline="central">Jack:</text>
+<text x="414" y="424" text-anchor="middle" dominant-baseline="central">sound ✓</text>
+</g>
+<g class="ok"><rect x="425" y="309" width="70" height="56" rx="4"/>
+<text x="460" y="330" text-anchor="middle" dominant-baseline="central">LAN7515</text>
+<text x="460" y="344" text-anchor="middle" dominant-baseline="central">USB hub ✓</text>
+</g>
+<g class="no"><rect x="453" y="106" width="49" height="35" rx="4"/>
+<text x="478" y="124" text-anchor="middle" dominant-baseline="central">PoE</text>
+</g>
+<g class="ok"><rect x="523" y="64" width="126" height="105" rx="4"/>
+<text x="586" y="116" text-anchor="middle" dominant-baseline="central">2× USB 2.0 ✓</text>
+</g>
+<g class="ok"><rect x="523" y="183" width="126" height="105" rx="4"/>
+<text x="586" y="236" text-anchor="middle" dominant-baseline="central">2× USB 2.0 ✓</text>
+</g>
+<g class="ok"><rect x="509" y="309" width="140" height="119" rx="4"/>
+<text x="579" y="362" text-anchor="middle" dominant-baseline="central">Gigabit</text>
+<text x="579" y="375" text-anchor="middle" dominant-baseline="central">Ethernet ✓</text>
+</g>
+<g class="ok"><rect x="40" y="479" width="16" height="12" rx="2"/></g><text class="s" x="62" y="485" dominant-baseline="central">works</text>
+<g class="ok-amber"><rect x="115.0" y="479" width="16" height="12" rx="2"/></g><text class="s" x="137.0" y="485" dominant-baseline="central">works, first version</text>
+<g class="amber"><rect x="283.0" y="479" width="16" height="12" rx="2"/></g><text class="s" x="305.0" y="485" dominant-baseline="central">in progress</text>
+<g class="no"><rect x="395.2" y="479" width="16" height="12" rx="2"/></g><text class="s" x="417.2" y="485" dominant-baseline="central">not supported yet</text>
+<g class="plain"><rect x="544.6" y="479" width="16" height="12" rx="2"/></g><text class="s" x="566.6" y="485" dominant-baseline="central">needs no driver</text>
+<text class="s" x="40" y="513">Not on the board: the boot firmware runs closed Broadcom code; our own open firmware is an experiment.</text>
+<text class="s" x="40" y="531">Layout simplified, not to scale in every detail. State: 2026-11-15.</text>
+</svg>
