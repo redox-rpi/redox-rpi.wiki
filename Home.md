@@ -56,7 +56,7 @@ A Raspberry Pi does not start on its ARM cores. The graphics chip, the VideoCore
 
 ### Open issues by topic
 
-Each topic has a label; the badges show the open feature requests and bugs and link to the list. Everything open: [all issues](https://github.com/redox-rpi/redox-rpi/issues), [all bugs](https://github.com/redox-rpi/redox-rpi/issues?q=is%3Aopen+label%3Abug).
+Each topic has a label; the badges show the open feature requests and bugs and link to the list. Everything open: the [project dashboard](https://github.com/orgs/redox-rpi/projects/2) (views by topic, bugs, by milestone, board), [all issues](https://github.com/redox-rpi/redox-rpi/issues), [all bugs](https://github.com/redox-rpi/redox-rpi/issues?q=is%3Aopen+label%3Abug).
 
 | Topic | Open issues |
 |---|---|

@@ -21,5 +21,5 @@
 - [pi-tests](https://github.com/redox-rpi/pi-tests): test results
 
 **Get involved**
-- [Issues](https://github.com/redox-rpi/redox-rpi/issues) · [Releases](https://github.com/redox-rpi/redox-rpi/releases)
+- [Dashboard](https://github.com/orgs/redox-rpi/projects/2) · [Issues](https://github.com/redox-rpi/redox-rpi/issues) · [Releases](https://github.com/redox-rpi/redox-rpi/releases)
 - [Join the project](https://github.com/redox-rpi/redox-rpi/blob/main/docs/join.md)
