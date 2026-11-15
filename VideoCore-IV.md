@@ -30,3 +30,17 @@ The Raspberry Pi firmware for it is closed. We work on it from both sides:
 All of this is experimental. Releases still boot with the Raspberry Pi
 firmware.
 
+
+## Sources
+
+Related projects outside redox-rpi, for reference:
+
+- **QPU programming, by Idein:** Python assemblers and runtimes for the
+  GPU's shader cores (QPUs), used for GPU computing such as matrix
+  multiplication. Useful as a reference for the QPU instruction set and for
+  starting QPU programs, should Redox get 3D or GPU computing later
+  ([graphics, step 3](https://github.com/redox-rpi/redox-rpi/blob/main/docs/topics/graphics.md#step-3-3d-with-the-v3d-gpu)).
+  Not used by vc4d today, which drives only the display (HVS, HDMI).
+  - [py-videocore](https://github.com/Idein/py-videocore): VideoCore IV (Pi 1 to 3, Zero 2 W)
+  - [py-videocore6](https://github.com/Idein/py-videocore6): VideoCore VI (Pi 4, 400)
+  - [py-videocore7](https://github.com/Idein/py-videocore7): VideoCore VII (Pi 5)
