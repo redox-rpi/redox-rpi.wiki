@@ -2,6 +2,7 @@
 
 **Pi 3 family (BCM2837)**
 - [Pi 3B+](Pi-3B-plus)
+- [VideoCore IV (VPU and GPU)](VideoCore-IV)
 
 **Pi 4 family (BCM2711)**
 - [Pi 400](Pi-400)
