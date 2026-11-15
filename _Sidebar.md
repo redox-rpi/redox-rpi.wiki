@@ -2,6 +2,7 @@
 - [The software on the Pi](Home#scope-the-software-on-the-pi)
 - [Drivers we wrote](Home#drivers-we-wrote)
 - [The firmware story](Home#the-firmware-story)
+- [Open issues by topic](Home#open-issues-by-topic)
 - [How the project is built up](Home#how-the-project-is-built-up)
 - [Where we need help](Home#where-we-need-help)
 
