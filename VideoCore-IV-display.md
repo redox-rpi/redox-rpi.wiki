@@ -9,7 +9,7 @@ Two projects share this page:
 - [vc4d](https://github.com/redox-rpi/vc4d), the Redox display driver.
   Its code, stages and tests are documented in that repository.
 - HDMI in our open firmware ([rpi-open-firmware](https://github.com/redox-rpi/rpi-open-firmware),
-  [#442](https://github.com/redox-rpi/redox-rpi/issues/442)).
+  [rpi-open-firmware#21](https://github.com/redox-rpi/rpi-open-firmware/issues/21)).
 
 See also [VideoCore IV](VideoCore-IV) for the chip as a whole.
 
