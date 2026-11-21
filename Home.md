@@ -46,7 +46,7 @@ Which part of the board each driver serves: [What works on the Pi 3B+](Hardware#
 
 A Raspberry Pi does not start on its ARM cores. The graphics chip, the VideoCore IV, starts first and runs Broadcom's closed firmware from the SD card; only then does it wake the ARM cores and hand over to U-Boot and Redox. So every Pi OS, Redox included, depends on a closed binary at its very first step.
 
-[rpi-open-firmware](https://github.com/redox-rpi/rpi-open-firmware) replaces it. It is our fork of an older community project, brought up again for the Pi 3B+: it starts the chip, sets up memory and clocks, reads the SD card and boots, with no Broadcom code. It is built with GCC or with our own compiler for the VideoCore ([tinycc](https://github.com/redox-rpi/tinycc) with a VC4 backend), tested in a simulator and with the [vc4-toolchain](https://github.com/redox-rpi/vc4-toolchain). Details: [VideoCore IV](VideoCore-IV) and the [rpi-open-firmware wiki](https://github.com/redox-rpi/rpi-open-firmware/wiki).
+[rpi-open-firmware](https://github.com/redox-rpi/rpi-open-firmware) replaces it with open code, so Redox can boot without any Broadcom code. How it works, its tools and its state: the [rpi-open-firmware wiki](https://github.com/redox-rpi/rpi-open-firmware/wiki).
 
 ### More software on the Pi
 

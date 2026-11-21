@@ -3,8 +3,8 @@
 What we know about the 3B+'s hardware: from Broadcom's and Raspberry Pi's
 public documents, the Linux devicetree, and our own measurements on the
 test Pi (pi-tests rows, the open firmware's monitor). Overview of all
-models: [models](https://github.com/redox-rpi/rpi-open-firmware/wiki/Models). The closed files it boots with:
-[broadcom/](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom).
+models: [Hardware](Hardware). The firmware it boots with:
+[rpi-open-firmware wiki](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom).
 
 ![BCM2837B0 block diagram: ARM subsystem, VideoCore IV, buses, peripherals, display ports and the chips on the board](images/bcm2837b0.svg)
 
@@ -49,8 +49,8 @@ registers at `0x7E00B000`).
 2. It loads `bootcode.bin` (up to 128 KiB) from the SD card's first FAT
    partition into the L2 cache at `0x80000000` and jumps to `0x80000200`.
    No card: USB, then network boot through the LAN7515.
-3. From there on the firmware: [broadcom/](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom) for
-   Broadcom's, [own-firmware.md](https://github.com/redox-rpi/rpi-open-firmware/wiki/Own-firmware) for ours.
+3. From there on the firmware, described in the rpi-open-firmware wiki:
+   [Broadcom's](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom) and [ours](https://github.com/redox-rpi/rpi-open-firmware/wiki/Open-Firmware-Next).
 4. The ARM cores start in EL3 at address 0 (`armstub8`). Cores 1–3 wait on
    the spin table at `0xE0`, `0xE8`, `0xF0`.
 
@@ -79,14 +79,14 @@ The ROM waits about 2 s before it runs `bootcode.bin`; why is not known.
 |---|---|---|
 | Crystal | 19.2 MHz | – |
 | PLLA | VCO, for the VPU's other clocks | moved around by the firmware at run time |
-| PLLB | ARM clock: VCO = 19.2 MHz × (NDIV + FRAC/2²⁰), divided by `A2W_PLLB_ARM` | 600–1400 MHz under Broadcom's firmware; our firmware sets 600–1200 MHz with the VCO between 600 and 1750 MHz (row 405) |
-| PLLC | VPU core clock | 500 MHz in the 2019 open firmware |
+| PLLB | ARM clock: VCO = 19.2 MHz × (NDIV + FRAC/2²⁰), divided by `A2W_PLLB_ARM` | 600–1400 MHz under Broadcom's firmware |
+| PLLC | VPU core clock | – |
 | PLLD | peripherals (EMMC, UART) | – |
 | PLLH | HDMI pixel clock | 1485 MHz, `pllh_pix` 148.5 MHz at 1080p60 (socdump, row 337) |
-| DDR PLL | SDRAM | 398.4 MHz under our firmware (row 265); Broadcom's runs the 3B+'s at a higher rate |
+| DDR PLL | SDRAM | – |
 
 The clock manager (`cprman`) is at `0x7E101000`; `CM_LOCK` bit 9 says
-PLLB has locked.
+PLLB has locked. What our open firmware sets: [rpi-open-firmware wiki](https://github.com/redox-rpi/rpi-open-firmware/wiki/Open-Firmware-Next).
 
 ## Power chip: MxL7704
 
@@ -113,8 +113,7 @@ locks but stalls without the higher core voltage (row 405).
 ## Memory
 
 - 1 GB LPDDR2, recognised by its mode register (MR8 = `0x58`).
-- `bootcode.bin` brings it up. It first sets the size to 256 MB and skips
-  its set-up when `SD_CS` bit 0 is already set.
+- The boot firmware brings it up ([`bootcode.bin`](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom-bootcode-bin)).
 - The VPU takes the top `gpu_mem` MB (16 MB with `start_cd.elf`, 76 MB by
   default); the ARM gets the rest (998 MiB with `gpu_mem=16`, as U-Boot
   and Redox report).
@@ -187,7 +186,7 @@ DWC2 root port (SoC)
 
 - Two controllers can drive it: SDHOST (Broadcom's own, used by the
   firmware) and the Arasan SDHCI (standard SDHCI 3.0). See
-  [broadcom/mmc.dtbo.md](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom-overlay-mmc).
+  [mmc.dtbo](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom-overlay-mmc).
 - The 3B+ gives the card 3.3 V only (no 1.8 V switching, so no UHS-I
   modes).
 
@@ -195,15 +194,14 @@ DWC2 root port (SoC)
 
 - PL011 on GPIO 14 (pin 8, TXD) and 15 (pin 10, RXD), ground on pin 6,
   3.3 V levels, 115200 8N1. Needs `dtoverlay=disable-bt`; see
-  [broadcom/disable-bt.dtbo.md](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom-overlay-disable-bt).
+  [disable-bt.dtbo](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom-overlay-disable-bt).
 - `uart_2ndstage=1` makes `bootcode.bin` and `start.elf` log there too.
 
 ## OTP
 
 One-time-programmable fuses read by the Boot ROM and the firmware: boot
 modes (USB and network boot are set on the 3B+), the board revision code,
-the serial number, and the MAC address. Writing them is permanent; our
-firmware only reads.
+the serial number, and the MAC address. Writing them is permanent.
 
 ## Close relatives
 

@@ -13,24 +13,12 @@ The Raspberry Pi firmware for it is closed. We work on it from both sides:
   firmware's simple framebuffer. It is ported from Linux vc4. The display
   hardware itself (HVS, pixel valves, HDMI, EDID) is described on
   [VideoCore IV display](VideoCore-IV-display).
-- **VPU side, the firmware:**
-  [rpi-open-firmware](https://github.com/redox-rpi/rpi-open-firmware) is an
-  open-source `bootcode.bin` that brings up the RAM and loads the next stage.
-  The experiment boots on the 3B+.
-- **Tools for the VPU:**
-  - [tinycc](https://github.com/redox-rpi/tinycc) is our TinyCC with a VC4
-    backend, so the firmware can be built with a small compiler of our own,
-    without the old vc4-elf GCC. The same TinyCC is the C compiler on the Pi.
-  - [resim](https://github.com/redox-rpi/resim) is a VC4 simulator, so
-    compiler and firmware can be tested without a Pi. A weekly run compiles
-    1,000 random programs (csmith) with both compilers and compares the
-    results in the simulator.
-  - [vc4-toolchain](https://github.com/redox-rpi/vc4-toolchain) pins every
-    one of these tools to an exact commit and has the scripts that build and
-    test them.
-
-All of this is experimental. Releases still boot with the Raspberry Pi
-firmware.
+- **VPU side, the firmware:** our open boot firmware
+  [rpi-open-firmware](https://github.com/redox-rpi/rpi-open-firmware), with
+  its compiler, simulator and toolchain, is described in the
+  [rpi-open-firmware wiki](https://github.com/redox-rpi/rpi-open-firmware/wiki).
+  [tinycc](https://github.com/redox-rpi/tinycc) is also the C compiler on
+  the Pi.
 
 
 ## Sources

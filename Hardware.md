@@ -43,8 +43,8 @@ The Zero 2 W has the same parts except Ethernet, the USB hub and the headphone j
 
 ## Firmware
 
-- Broadcom's closed firmware files, one page each: [Broadcom](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom) (rpi-open-firmware wiki)
-- Our own open firmware and which models it reaches: [rpi-open-firmware wiki](https://github.com/redox-rpi/rpi-open-firmware/wiki), [models](https://github.com/redox-rpi/rpi-open-firmware/wiki/Models)
+- Broadcom's firmware files, one page each, by platform: [Broadcom](https://github.com/redox-rpi/rpi-open-firmware/wiki/Broadcom) (rpi-open-firmware wiki)
+- Our own open firmware: [rpi-open-firmware wiki](https://github.com/redox-rpi/rpi-open-firmware/wiki)
 
 ## Sources
 
