@@ -15,6 +15,11 @@
 - [VideoCore IV](VideoCore-IV)
 - [VideoCore IV display](VideoCore-IV-display)
 
+**[Test environment](Test-environment)**
+- [Pi 3B+](Lab-Pi-3B-plus) · [Pi 400](Lab-Pi-400) · [Zero 2 W](Lab-Zero-2-W) · [CM5 IO Board](Lab-CM5-IO-Board)
+- [Build host](Lab-Build-host) · [Network boot](Lab-Netboot) · [Serial consoles](Lab-Serial-consoles)
+- [Power switching](Lab-Power-switching) · [HDMI capture](Lab-HDMI-capture) · [QEMU runner](Lab-QEMU)
+
 **Repositories**
 - [redox-rpi](https://github.com/redox-rpi/redox-rpi): build, patches, releases
 - [rpi-open-firmware](https://github.com/redox-rpi/rpi-open-firmware) ([wiki](https://github.com/redox-rpi/rpi-open-firmware/wiki))
