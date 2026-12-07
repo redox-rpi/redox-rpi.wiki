@@ -6,6 +6,9 @@
 - [How the project is built up](Home#how-the-project-is-built-up)
 - [Where we need help](Home#where-we-need-help)
 
+**Guides**
+- [Build your own SD card](Build-your-own-SD-card)
+
 **[Hardware](Hardware)**
 - [Boards](Hardware#boards)
 - [What works on the Pi 3B+](Hardware#what-works-on-the-pi-3b)
