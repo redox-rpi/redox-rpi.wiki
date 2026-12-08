@@ -170,19 +170,99 @@ experiments: hello netstack-watch oom-test
 (`netstack-watch` and `oom-test` are test tools that every build without
 `--release` gets.) Log in and run `hello`.
 
-## 5. Installing packages later
+## 5. Install your program later with `pkg`, from your own repository
 
-The card has `pkg`, Redox's package manager. Today it knows only Redox's
-own repository (`https://static.redox-os.org/pkg`, in `/etc/pkg.d/`), so
-`pkg install <name>` installs upstream Redox packages. Packages are
-signed, and the Pi installs only packages whose key it trusts. A package
-you build yourself cannot be installed with `pkg` yet: put it onto the
-card with an experiment as above.
+You don't have to build a new card for every program. A card without
+your program can install it later with `pkg`, Redox's package manager,
+from a package repository of your own.
 
-A public redox-rpi package repository, with this project's packages per
-release, is being set up in
-[redox-rpi/pkg](https://github.com/redox-rpi/pkg). Once it is there, a
-plain release card plus `pkg install` will be the way to add programs.
+`pkg` reads the files in `/etc/pkg.d/` in name order. Each holds the URL
+of a repository; the card has `50_redox` with Redox's own
+(`https://static.redox-os.org/pkg`). A repository is a folder on a web
+server:
+
+```
+id_ed25519.pub.toml                  the public key of the repository
+aarch64-unknown-redox/repo.toml      the index: package = hash
+aarch64-unknown-redox/hello.pkgar    the package
+aarch64-unknown-redox/hello.toml     its description
+```
+
+`pkg` fetches the public key from the repository itself and checks every
+package against it. So adding a URL to `/etc/pkg.d/` means trusting that
+server: use your own, in your own network.
+
+### Make the repository
+
+Build once with your experiment (step 3 or 4 builds the package). The
+build leaves the package in `upstream/redox/repo/aarch64-unknown-redox/`,
+signed with the key in `upstream/redox/build/`. Copy it right after that
+build: the next build without the experiment removes the package from
+there again. Copy it into a folder of its own:
+
+```bash
+mkdir -p ~/myrepo/aarch64-unknown-redox
+```
+
+```bash
+cp upstream/redox/repo/aarch64-unknown-redox/hello.{pkgar,toml} ~/myrepo/aarch64-unknown-redox/
+```
+
+```bash
+cp upstream/redox/build/id_ed25519.pub.toml ~/myrepo/
+```
+
+Write the index with the package's hash (the `blake3` line of
+`hello.toml`):
+
+```bash
+printf '[packages]\nhello = "%s"\n' "$(sed -n 's/^blake3 = "\(.*\)"/\1/p' ~/myrepo/aarch64-unknown-redox/hello.toml)" > ~/myrepo/aarch64-unknown-redox/repo.toml
+```
+
+Serve the folder, for example with Python's web server:
+
+```bash
+cd ~/myrepo && python3 -m http.server 8000
+```
+
+### Install on the Pi
+
+On the Pi, as `root`, with the network up (`192.0.2.10` stands for the
+address of your build machine):
+
+```
+echo http://192.0.2.10:8000 > /etc/pkg.d/10_mine
+```
+
+```
+pkg install hello
+```
+
+```
+hello
+```
+
+`10_mine` comes before `50_redox`, so `pkg` asks your repository first and
+Redox's for everything else. On a card made with `--card-root` the
+program stays after a reboot.
+
+In QEMU (step 3), add `--usb-net` to `qemu-raspi3b.sh`. Your build
+machine is then `10.0.2.2` for the guest.
+
+After a change to your program: build again, copy the new `hello.pkgar`
+and `hello.toml`, write `repo.toml` again, and on the Pi run
+`pkg install hello` once more.
+
+### Key and packages from the same folder
+
+Each redox-rpi folder makes its own key on its first build
+(`upstream/redox/build/id_ed25519.toml`). The public key in your
+repository must be the one the packages were signed with, so copy the
+packages and `id_ed25519.pub.toml` from the same folder. If you build in
+a new folder, copy all of them again.
+
+A public redox-rpi repository with this project's packages per release
+is being set up in [redox-rpi/pkg](https://github.com/redox-rpi/pkg).
 
 ## Common errors
 

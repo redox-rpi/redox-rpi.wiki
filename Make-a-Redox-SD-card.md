@@ -44,6 +44,9 @@ The finished card has three partitions:
 | 2, RedoxFS, about 230 MiB | the Redox root filesystem |
 | 3, RedoxFS, 64 MiB | the data partition (`/scheme/data`); on the first boot it grows to the end of the card |
 
+Redox counts partitions from 0, so its messages call partition 3
+`/scheme/disk.mmc/0p2`.
+
 The Pi firmware reads `config.txt`, loads `kernel8.img` and the
 `initramfs`, and starts them. `kernel8.img` is a small stub
 ([tools/rpi-boot-stub](https://github.com/redox-rpi/redox-rpi/tree/main/tools/rpi-boot-stub))
