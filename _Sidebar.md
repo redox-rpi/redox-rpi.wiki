@@ -7,7 +7,8 @@
 - [Where we need help](Home#where-we-need-help)
 
 **Guides**
-- [Build your own SD card](Build-your-own-SD-card)
+- [Make a Redox boot SD card](Make-a-Redox-SD-card)
+- [Develop Rust software](Develop-Rust-software)
 
 **[Hardware](Hardware)**
 - [Boards](Hardware#boards)
