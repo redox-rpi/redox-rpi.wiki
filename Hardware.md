@@ -8,7 +8,7 @@ The boards Redox runs on, or will run on, and what works on them. Below the over
 |---|---|---|---|
 | Raspberry Pi 3B+ | BCM2837B0 | main test board, every release is tested on it | [Pi 3B+](Pi-3B-plus) |
 | Raspberry Pi Zero 2 W | RP3A0 (BCM2710A1) | runs the same image; network through a USB Ethernet HAT | [Pi 3B+](Pi-3B-plus) |
-| Raspberry Pi 3B | BCM2837 | runs the same image; its Ethernet chip (LAN9514) needs its own driver, in progress ([#981](https://github.com/redox-rpi/redox-rpi/issues/981)) | [Pi 3B](#the-pi-3b) |
+| Raspberry Pi 3B | BCM2837 | runs the same image; Ethernet (LAN9514) works, beta, tested on one board ([#981](https://github.com/redox-rpi/redox-rpi/issues/981)) | [Pi 3B](#the-pi-3b) |
 | Raspberry Pi 3A+ | BCM2837B0 | same chip as the 3B+, expected to work, not tested | |
 | Raspberry Pi 4, 400, CM4 | BCM2711 | next board family, bring-up has started on the Pi 400 | [Pi 400](Pi-400) |
 | Raspberry Pi 5, 500, CM5 | BCM2712 + RP1 | after the Pi 4 | [Pi 5 and CM5](Pi-5) |
@@ -46,7 +46,7 @@ The Pi 3 Model B is the 3B+'s predecessor with the older chip revision. Same CPU
 | Part | Pi 3B | Pi 3B+ | In Redox |
 |---|---|---|---|
 | Chip, CPU clock | BCM2837, up to 1.2 GHz | BCM2837B0, up to 1.4 GHz | same kernel and `rpi-firmwared` |
-| USB hub and Ethernet | SMSC LAN9514: 4 USB ports and 10/100 Ethernet in one chip (USB ID 0424:ec00) | Microchip LAN7515: hub plus gigabit LAN7800 | LAN9514 driver `smsc95xx` in `dwc2d`, in progress ([#981](https://github.com/redox-rpi/redox-rpi/issues/981)); until then a USB Ethernet adapter (LAN7800 or RTL8152/8153) works |
+| USB hub and Ethernet | SMSC LAN9514: 4 USB ports and 10/100 Ethernet in one chip (USB ID 0424:ec00) | Microchip LAN7515: hub plus gigabit LAN7800 | LAN9514 driver `smsc95xx` in `dwc2d`, beta: tested on one board ([#981](https://github.com/redox-rpi/redox-rpi/issues/981)) |
 | Wi-Fi, Bluetooth | CYW43438, 2.4 GHz only | CYW43455, 2.4 and 5 GHz | not yet: the `wifi` driver supports the 3B+ and Zero 2 W chips ([#1030](https://github.com/redox-rpi/redox-rpi/issues/1030)) |
 | PoE header | none | yes | – |
 
