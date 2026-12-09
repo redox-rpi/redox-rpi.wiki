@@ -25,16 +25,17 @@ text{fill:#E8E6DF}.s{fill:#B4B2A9}
 <circle class="hole" cx="470.5" cy="74.5" r="10"/>
 <circle class="hole" cx="64.5" cy="417.5" r="10"/>
 <circle class="hole" cx="470.5" cy="417.5" r="10"/>
-<g class="ok-amber"><rect x="89" y="57" width="357" height="35" rx="4"/>
-<text x="268" y="74" text-anchor="middle" dominant-baseline="central">GPIO header: GPIO, I2C, SPI ✓ (first versions) · UART console ✓</text>
+<g class="ok"><rect x="89" y="57" width="357" height="35" rx="4"/>
+<text x="268" y="74" text-anchor="middle" dominant-baseline="central">GPIO header: GPIO, I2C, SPI ✓ · UART console ✓</text>
 </g>
 <g class="no"><rect x="54" y="120" width="24" height="154" rx="4"/>
 <text x="66" y="197" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 66 197)">DSI</text>
 </g>
-<g class="no"><rect x="89" y="120" width="98" height="77" rx="4"/>
+<g class="ok-amber"><rect x="89" y="120" width="98" height="77" rx="4"/>
 <text x="138" y="146" text-anchor="middle" dominant-baseline="central">Wi-Fi + Bluetooth</text>
 <text x="138" y="158" text-anchor="middle" dominant-baseline="central">CYW43455</text>
-<text x="138" y="172" text-anchor="middle" dominant-baseline="central">not yet</text>
+<text x="138" y="172" text-anchor="middle" dominant-baseline="central">Wi-Fi ✓</text>
+<text x="138" y="185" text-anchor="middle" dominant-baseline="central">BT: in progress</text>
 </g>
 <g class="ok"><rect x="201" y="183" width="133" height="119" rx="4"/>
 <text x="268" y="216" text-anchor="middle" dominant-baseline="central">BCM2837B0</text>
@@ -43,16 +44,16 @@ text{fill:#E8E6DF}.s{fill:#B4B2A9}
 <text x="268" y="256" text-anchor="middle" dominant-baseline="central">VideoCore IV GPU:</text>
 <text x="268" y="268" text-anchor="middle" dominant-baseline="central">3D not yet</text>
 </g>
-<g class="amber"><rect x="103" y="225" width="70" height="49" rx="4"/>
+<g class="ok"><rect x="103" y="225" width="70" height="49" rx="4"/>
 <text x="138" y="243" text-anchor="middle" dominant-baseline="central">Power chip</text>
-<text x="138" y="256" text-anchor="middle" dominant-baseline="central">off: not yet</text>
+<text x="138" y="256" text-anchor="middle" dominant-baseline="central">off ✓</text>
 </g>
 <g class="ok"><rect x="19" y="302" width="84" height="77" rx="4" stroke-dasharray="5 3"/>
 <text x="61" y="334" text-anchor="middle" dominant-baseline="central">microSD ✓</text>
 <text x="61" y="347" text-anchor="middle" dominant-baseline="central">(underside)</text>
 </g>
-<g class="amber"><rect x="194" y="344" width="140" height="35" rx="4"/>
-<text x="264" y="362" text-anchor="middle" dominant-baseline="central">HDMI sound: in progress</text>
+<g class="ok"><rect x="194" y="344" width="140" height="35" rx="4"/>
+<text x="264" y="362" text-anchor="middle" dominant-baseline="central">HDMI sound ✓</text>
 </g>
 <g class="ok"><rect x="208" y="386" width="112" height="63" rx="4"/>
 <text x="264" y="418" text-anchor="middle" dominant-baseline="central">HDMI picture ✓</text>
@@ -90,5 +91,5 @@ text{fill:#E8E6DF}.s{fill:#B4B2A9}
 <g class="no"><rect x="395.2" y="479" width="16" height="12" rx="2"/></g><text class="s" x="417.2" y="485" dominant-baseline="central">not supported yet</text>
 <g class="plain"><rect x="544.6" y="479" width="16" height="12" rx="2"/></g><text class="s" x="566.6" y="485" dominant-baseline="central">needs no driver</text>
 <text class="s" x="40" y="513">Not on the board: the boot firmware runs closed Broadcom code; our own open firmware is an experiment.</text>
-<text class="s" x="40" y="531">Layout simplified, not to scale in every detail. State: 2026-11-15.</text>
+<text class="s" x="40" y="531">Layout simplified, not to scale in every detail. State: 2026-12-09.</text>
 </svg>
