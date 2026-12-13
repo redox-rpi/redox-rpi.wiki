@@ -9,6 +9,7 @@
 **Guides**
 - [Make a Redox boot SD card](Make-a-Redox-SD-card)
 - [Develop Rust software](Develop-Rust-software)
+- [Packages](Packages)
 
 **[Hardware](Hardware)**
 - [Boards](Hardware#boards)
