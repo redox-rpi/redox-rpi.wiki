@@ -63,6 +63,30 @@ release options.
 - `pkg` needs the clock for HTTPS; the release card sets it with
   `timesync`.
 
+## A card that took upstream packages
+
+`pkg update` records the remote of a package when it first installs it and
+keeps that name when it later replaces the package with one from another
+repository ([#1141](https://github.com/redox-rpi/redox-rpi/issues/1141)).
+The installed header is then signed with the other repository's key, and
+the next update of that package stops with
+
+    error: pkgar error: Dryoc Error: authentication failed
+
+This happens on a card whose `pkg update` took packages from the Redox
+repository because our release did not have them yet (v0.9.0 cards updated
+before the full package release on 2026-12-13). Check one package: the
+`remote` of `[installed.<name>]` in `/etc/pkg/packages.toml` and the first
+bytes of the header's signing key,
+
+    grep -A3 "installed.bzip2]" /etc/pkg/packages.toml
+    od -An -tx1 -j64 -N4 /var/lib/packages/bzip2.pkgar_head
+
+`remote = "local"` with `57 8b 09 da` (the Redox repository's key) is
+such a card. **Repair: write a fresh card of the same release.** Files in
+`/home` and on the data partition are lost with the card, so copy them off
+first.
+
 ## How a release publishes it
 
 After the release build, on the build host:
