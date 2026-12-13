@@ -47,7 +47,7 @@ The Pi 3 Model B is the 3B+'s predecessor with the older chip revision. Same CPU
 |---|---|---|---|
 | Chip, CPU clock | BCM2837, up to 1.2 GHz | BCM2837B0, up to 1.4 GHz | same kernel and `rpi-firmwared` |
 | USB hub and Ethernet | SMSC LAN9514: 4 USB ports and 10/100 Ethernet in one chip (USB ID 0424:ec00) | Microchip LAN7515: hub plus gigabit LAN7800 | LAN9514 driver `smsc95xx` in `dwc2d`, beta: tested on one board ([#981](https://github.com/redox-rpi/redox-rpi/issues/981)) |
-| Wi-Fi, Bluetooth | CYW43438, 2.4 GHz only | CYW43455, 2.4 and 5 GHz | not yet: the `wifi` driver supports the 3B+ and Zero 2 W chips ([#1030](https://github.com/redox-rpi/redox-rpi/issues/1030)) |
+| Wi-Fi, Bluetooth | CYW43438, 2.4 GHz only | CYW43455, 2.4 and 5 GHz | the `wifi` driver supports the 3B+ and Zero 2 W chips; the 3B's chip: [#1030](https://github.com/redox-rpi/redox-rpi/issues/1030) |
 | PoE header | none | yes | – |
 
 ## Inside the chip

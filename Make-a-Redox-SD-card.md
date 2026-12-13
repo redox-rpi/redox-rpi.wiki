@@ -1,17 +1,18 @@
 # Make a Redox boot SD card
 
 This page shows how the release card (for example
-`redox-rpi-v0.8.0-pi3bplus.img.xz`) is made, and how you build the same
+`redox-rpi-v0.9.0-pi3bplus.img.xz`) is made, and how you build the same
 card yourself. To put your own program on the card, see
 [Develop Rust software for redox-rpi](Develop-Rust-software).
 
 The card works in a **Raspberry Pi 3 Model B+** and a **Raspberry Pi
-Zero 2 W**. The Pi 3 Model B (without "+") has no Ethernet driver
+Zero 2 W**, and in the Pi 3 Model B (without "+"), where `dwc2d` drives
+its LAN9514 Ethernet as a beta
 ([#981](https://github.com/redox-rpi/redox-rpi/issues/981)).
 
 ## The quick way: the release card
 
-Download `redox-rpi-v0.8.0-pi3bplus.img.xz` from the
+Download `redox-rpi-v0.9.0-pi3bplus.img.xz` from the
 [releases](https://github.com/redox-rpi/redox-rpi/releases) and write it
 with Raspberry Pi Imager ("Choose OS" → "Use custom"). Imager reads the
 `.xz` file directly. Skip its offer to change settings: they are for
@@ -60,7 +61,7 @@ There is no clone of
 [raspberrypi/firmware](https://github.com/raspberrypi/firmware).
 `scripts/rpi-firmware.sh` downloads only the files the card needs, from a
 fixed release tag of that repository (`FIRMWARE_TAG`, `1.20260915` in
-v0.8.0), and keeps them in `build/firmware/<tag>/`. These files are
+v0.9.0), and keeps them in `build/firmware/<tag>/`. These files are
 Broadcom's closed firmware, under their `LICENCE.broadcom`, which goes
 onto the card with them.
 
@@ -122,10 +123,10 @@ cd ~/redox-rpi
 ```
 
 ```bash
-git switch -c my-card v0.8.0
+git switch -c my-card v0.9.0
 ```
 
-`my-card` is a branch that starts at the release v0.8.0. The Redox
+`my-card` is a branch that starts at the release v0.9.0. The Redox
 sources (kernel, drivers, programs) are not in this folder yet: the build
 script downloads them on the first build, at the versions in
 `config/upstream.lock`, and applies this project's patches.
@@ -146,10 +147,10 @@ traced back to an exact state of the sources.
 At the end it prints the build ID and the manifest, for example (here with one commit of your own on the branch)
 
 ```
-build v0.8.0-1-g14b73d79+x6849, manifest /home/you/redox-rpi/build/manifests/release-netboot-v0.8.0-1-g14b73d79+x6849.toml
+build v0.9.0-1-g14b73d79+x6849, manifest /home/you/redox-rpi/build/manifests/release-netboot-v0.9.0-1-g14b73d79+x6849.toml
 ```
 
-that is: v0.8.0, one commit on top, at commit `14b73d79`, plus the
+that is: v0.9.0, one commit on top, at commit `14b73d79`, plus the
 experiments with the hash `x6849`. The manifest lists every package,
 patch and experiment in the image. A build without `--release` also gets
 a few test tools (`config/test-experiments.conf`); the login screen lists
